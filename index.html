@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hustle Club - Premium Community Wellness & Fitness Services</title>
+    <meta name="description" content="Professional fitness and wellness services delivered to your doorstep. Kids sports coaching, women's fitness programs, and complete wellness services inside your apartment community.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1E2761;
+            --blue: #4169E1;
+            --orange: #FF8C42;
+            --gold: #DAA520;
+            --green: #2ECC71;
+            --teal: #06B4A4;
+            --cream: #F9F7F4;
+            --white: #FFFFFF;
+            --dark: #1A1A1A;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .display-font {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--navy);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #2C3E82 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.03);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:1" /></linearGradient></defs><circle cx="800" cy="200" r="300" fill="url(%23grad)"/><circle cx="900" cy="700" r="400" fill="url(%23grad)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--blue);
+            display: block;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+            font-size: 1.05rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 140, 66, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Powered By Section */
+        .powered-by {
+            background: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .powered-by-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .powered-by p {
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .divisions {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .division-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .division-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .division-badge.academy .division-icon {
+            background: var(--orange);
+            color: white;
+        }
+
+        .division-badge.studio .division-icon {
+            background: var(--gold);
+            color: white;
+        }
+
+        .division-badge.wellness .division-icon {
+            background: var(--green);
+            color: white;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--cream);
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .section-label {
+            color: var(--blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .about h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .about h2 .highlight {
+            color: var(--blue);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card.orange { border-color: var(--orange); }
+        .feature-card.blue { border-color: var(--blue); }
+        .feature-card.green { border-color: var(--green); }
+        .feature-card.teal { border-color: var(--teal); }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .all-in-one-cta {
+            background: var(--blue);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .all-in-one-cta h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .all-in-one-cta p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .all-in-one-cta .arrow {
+            font-size: 2rem;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .programs-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .programs-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .programs-header h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .programs-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .program-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7));
+        }
+
+        .program-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .program-badge.academy { color: var(--orange); }
+        .program-badge.studio { color: var(--gold); }
+        .program-badge.wellness { color: var(--green); }
+
+        .program-tagline {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .program-content {
+            padding: 2rem;
+        }
+
+        .program-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-content .subtitle {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .program-content p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .program-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .program-feature {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .program-feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-card.academy .program-feature-icon { background: rgba(255, 140, 66, 0.1); color: var(--orange); }
+        .program-card.studio .program-feature-icon { background: rgba(218, 165, 32, 0.1); color: var(--gold); }
+        .program-card.wellness .program-feature-icon { background: rgba(46, 204, 113, 0.1); color: var(--green); }
+
+        .program-feature h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .program-feature p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 6rem 2rem;
+            background: var(--navy);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(65, 105, 225, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .why-choose-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-choose-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .why-choose-header h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .why-choose-header h2 .highlight {
+            color: var(--blue);
+        }
+
+        .why-reasons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+        }
+
+        .reason-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .reason-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .reason-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--cream) 0%, white 100%);
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info h2 .highlight {
+            color: var(--blue);
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-method-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: white;
+        }
+
+        .contact-method-info h4 {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-method-info p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-divisions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-division {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .program-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .why-reasons {
+                grid-template-columns: 1fr;
+            }
+
+            .about h2,
+            .programs-header h2,
+            .why-choose-header h2,
+            .contact-info h2 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">HC</div>
+                <span>Hustle Club</span>
+            </div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="cta-button">Get Started</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Wellness Delivered to 
+                    <span class="highlight">Your Doorstep</span>
+                </h1>
+                <p class="subtitle">Professional Fitness & Wellness Services Inside Your Community</p>
+                <p>Hustle Club brings premium fitness and wellness directly to your apartment community. Expert coaching, structured programs, and complete wellness services—all without leaving home.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Schedule Consultation</a>
+                    <a href="#programs" class="btn-secondary">Explore Programs</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=600&fit=crop" alt="Community Fitness">
+            </div>
+        </div>
+    </section>
+
+    <!-- Powered By Section -->
+    <div class="powered-by">
+        <div class="powered-by-content">
+            <p>Powered By</p>
+            <div class="divisions">
+                <div class="division-badge academy">
+                    <div class="division-icon">🏀</div>
+                    <span>Academy</span>
+                </div>
+                <div class="division-badge studio">
+                    <div class="division-icon">🧘</div>
+                    <span>Fit Studio</span>
+                </div>
+                <div class="division-badge wellness">
+                    <div class="division-icon">💚</div>
+                    <span>Wellness</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div>
+                <div class="section-label">ABOUT US</div>
+                <h2>
+                    What is 
+                    <span class="highlight">Hustle Club?</span>
+                </h2>
+                <p>Hustle Club is an all-in-one fitness and wellness solution designed exclusively for apartment communities. We bring together kids' sports, women's fitness, and complete wellness services under one professional system.</p>
+                <p>We handle everything—from expert coaches and structured programs to scheduling and operations—so residents get a consistent, high-quality fitness experience right where they live.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card orange">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Doorstep Convenience</h3>
+                    <p>Fitness comes to you. No travel time, no traffic hassles.</p>
+                </div>
+                <div class="feature-card blue">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Expert Coaches</h3>
+                    <p>Certified professionals delivering structured, safe programs.</p>
+                </div>
+                <div class="feature-card green">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Existing Amenities</h3>
+                    <p>We optimize your community's courts, pools, and halls.</p>
+                </div>
+                <div class="feature-card teal">
+                    <div class="feature-icon">👥</div>
+                    <h3>Community Driven</h3>
+                    <p>Builds a vibrant, healthy, and connected neighborhood.</p>
+                </div>
+                <div class="all-in-one-cta">
+                    <div>
+                        <h3>All-In-One Solution</h3>
+                        <p>Consistent quality across Kids, Women, and Wellness sectors.</p>
+                    </div>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="programs-content">
+            <div class="programs-header fade-in">
+                <div class="section-label">OUR PROGRAMS</div>
+                <h2>Three Divisions, One Mission</h2>
+                <p>Professional programs designed for every member of your community</p>
+            </div>
+            
+            <div class="program-cards">
+                <!-- Hustle Academy -->
+                <div class="program-card academy fade-in">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=600&h=400&fit=crop');">
+                        <div class="program-badge academy">Division 01</div>
+                        <div class="program-tagline">BUILDING CHAMPIONS</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Hustle Academy</h3>
+                        <div class="subtitle">Kids Sports Coaching</div>
+                        <p>We bring professional sports coaching directly into apartment communities, helping kids build skills, discipline, and confidence in a safe environment without the need to travel.</p>
+                        <div class="program-features">
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🎯</div>
+                                <h4>Professional Coaches</h4>
+                                <p>Expert, background-checked coaches dedicated to youth development.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">⚽</div>
+                                <h4>Multiple Sports</h4>
+                                <p>Football, basketball, cricket, and more taught in structured sessions.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🛡️</div>
+                                <h4>Safe & Convenient</h4>
+                                <p>Zero travel time. Safe, supervised coaching inside your society.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">📈</div>
+                                <h4>Skill Development</h4>
+                                <p>Progressive curriculum building discipline, teamwork, and confidence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hustle Fit Studio -->
+                <div class="program-card studio fade-in">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop');">
+                        <div class="program-badge studio">Division 02</div>
+                        <div class="program-tagline">GRACE & STRENGTH</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Hustle Fit Studio</h3>
+                        <div class="subtitle">Women's Fitness Programs</div>
+                        <p>Women-focused fitness programs like yoga, Pilates, and Zumba inside apartment communities, creating a comfortable, motivating space where women can stay consistent, healthy, and active close to home.</p>
+                        <div class="program-features">
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🧘‍♀️</div>
+                                <h4>Yoga, Pilates & Zumba</h4>
+                                <p>Diverse classes designed for mobility, strength, and energy.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">💪</div>
+                                <h4>Women-Focused Space</h4>
+                                <p>A comfortable, judgment-free environment to prioritize yourself.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">📅</div>
+                                <h4>Consistent Habits</h4>
+                                <p>Regular schedules that make building healthy habits effortless.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🏠</div>
+                                <h4>Active Close to Home</h4>
+                                <p>Skip the commute. High-quality fitness right in your building.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hustle Wellness Studio -->
+                <div class="program-card wellness fade-in">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop');">
+                        <div class="program-badge wellness">Division 03</div>
+                        <div class="program-tagline">RESTORE BALANCE</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Hustle Wellness Studio</h3>
+                        <div class="subtitle">Complete Wellness Services</div>
+                        <p>We bring expert physiotherapy, nutrition guidance, and recovery services directly to your community, helping residents maintain long-term health and prevent injuries without the hassle of travel.</p>
+                        <div class="program-features">
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🩺</div>
+                                <h4>Physiotherapy</h4>
+                                <p>Professional injury prevention and pain management on-site.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🥗</div>
+                                <h4>Nutrition Guidance</h4>
+                                <p>Personalized plans for healthier eating habits and lifestyle changes.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🌿</div>
+                                <h4>Recovery Services</h4>
+                                <p>Mobility work, stretching, and myofascial release sessions.</p>
+                            </div>
+                            <div class="program-feature">
+                                <div class="program-feature-icon">🧠</div>
+                                <h4>Mindfulness</h4>
+                                <p>Stress management and mental clarity through guided practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section id="why-choose" class="why-choose">
+        <div class="why-choose-content">
+            <div class="why-choose-header fade-in">
+                <div class="section-label" style="color: var(--blue);">CONCLUSION</div>
+                <h2>
+                    Why Choose 
+                    <span class="highlight">Hustle Club?</span>
+                </h2>
+            </div>
+            
+            <div class="why-reasons">
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">📦</div>
+                    <h3>All-in-One Solution</h3>
+                    <p>Seamless integration of kids' sports, women's fitness, and wellness services.</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🎓</div>
+                    <h3>Expert Coaches</h3>
+                    <p>Certified professionals ensuring safety and skill development for every age.</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">⚙️</div>
+                    <h3>Professional Management</h3>
+                    <p>Structured programs, hassle-free scheduling, and seamless operations.</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🌟</div>
+                    <h3>Vibrant Community</h3>
+                    <p>Creating a healthy, active, and socially connected neighborhood culture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <div class="contact-info fade-in">
+                <div class="section-label">NEXT STEPS</div>
+                <h2>
+                    Transform Your 
+                    <span class="highlight">Community Today</span>
+                </h2>
+                <p>Ready to elevate your apartment's lifestyle experience? Get in touch with us to schedule a consultation.</p>
+                
+                <div class="contact-methods">
+                    <a href="mailto:Hustleacademyblr@gmail.com" class="contact-method">
+                        <div class="contact-method-icon">✉️</div>
+                        <div class="contact-method-info">
+                            <h4>Email Us</h4>
+                            <p>Hustleacademyblr@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="tel:9035168326" class="contact-method">
+                        <div class="contact-method-icon">📞</div>
+                        <div class="contact-method-info">
+                            <h4>Call Us</h4>
+                            <p>9035168326</p>
+                        </div>
+                    </a>
+                    <a href="http://Hustleclub.in" target="_blank" class="contact-method">
+                        <div class="contact-method-icon">🌐</div>
+                        <div class="contact-method-info">
+                            <h4>Visit Website</h4>
+                            <p>Hustleclub.in</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form fade-in">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your community and how we can help..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Get Started →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Hustle Club</h3>
+                <p>Premium community wellness delivered to your doorstep. Professional fitness and wellness services exclusively for apartment communities.</p>
+                <div class="footer-divisions">
+                    <span class="footer-division">🏀 Academy</span>
+                    <span class="footer-division">🧘 Fit Studio</span>
+                    <span class="footer-division">💚 Wellness</span>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#why-choose">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#programs">Hustle Academy</a></li>
+                    <li><a href="#programs">Hustle Fit Studio</a></li>
+                    <li><a href="#programs">Hustle Wellness</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:Hustleacademyblr@gmail.com">Hustleacademyblr@gmail.com</a></li>
+                    <li><a href="tel:9035168326">9035168326</a></li>
+                    <li><a href="http://Hustleclub.in" target="_blank">Hustleclub.in</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hustle Club. All rights reserved. Premium Community Wellness.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Form submission (placeholder - connect to your backend)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! We will contact you shortly.');
+            this.reset();
+        });
+
+        // Mobile menu toggle (add functionality if needed)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            // Add mobile menu functionality here
+            alert('Mobile menu - implement dropdown navigation');
+        });
+
+        // Add scroll effect to header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
